@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>周报示例 · Sample Report</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #5a6a7d;
+      --line: #d8e1ec;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --accent: #0b6e4f;
+      --accent-soft: #e5f3ed;
+      --warn: #9a5b12;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 420px at 0% 0%, #dceee6, transparent 60%),
+        radial-gradient(800px 380px at 100% 0%, #dde6f5, transparent 55%),
+        var(--bg);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+    header { margin-bottom: 2rem; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.25rem 0.55rem;
+      margin-bottom: 0.75rem;
+    }
+    h1 { margin: 0 0 0.4rem; font-size: 1.85rem; letter-spacing: -0.02em; }
+    .meta { color: var(--muted); font-size: 0.95rem; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 1.25rem 1.35rem;
+      margin-bottom: 1rem;
+    }
+    h2 { margin: 0 0 0.75rem; font-size: 1.1rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+    th, td { text-align: left; padding: 0.55rem 0.4rem; border-bottom: 1px solid var(--line); }
+    th { color: var(--muted); font-weight: 600; font-size: 0.8rem; }
+    .ok { color: var(--accent); font-weight: 600; }
+    .warn { color: var(--warn); font-weight: 600; }
+    ul { margin: 0; padding-left: 1.15rem; }
+    li { margin: 0.3rem 0; }
+    footer { margin-top: 1.5rem; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">Fixed URL Report</div>
+      <h1>业务周报示例</h1>
+      <p class="meta">生成目录：<code>generated/</code> · 固定地址：https://doris-ji.github.io/nubeqa-reports/（形态对齐 docs.int.bayer.com/nubeqa/）</p>
+    </header>
+
+    <section>
+      <h2>本周要点</h2>
+      <ul>
+        <li>核心流程完成率提升至 <strong>96%</strong></li>
+        <li>异常工单下降 <strong>18%</strong></li>
+        <li>下周一发布 Q1 看板第二版</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>指标一览</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>指标</th>
+            <th>本周</th>
+            <th>上周</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>完成工单</td>
+            <td>428</td>
+            <td>391</td>
+            <td class="ok">上升</td>
+          </tr>
+          <tr>
+            <td>平均处理时长</td>
+            <td>2.4h</td>
+            <td>2.9h</td>
+            <td class="ok">改善</td>
+          </tr>
+          <tr>
+            <td>客户满意度</td>
+            <td>4.6</td>
+            <td>4.5</td>
+            <td class="ok">稳定</td>
+          </tr>
+          <tr>
+            <td>积压工单</td>
+            <td>37</td>
+            <td>29</td>
+            <td class="warn">关注</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>如何更新</h2>
+      <ul>
+        <li>把新的 HTML 报表放到 <code>generated/</code></li>
+        <li>或运行 <code>.\publish.ps1 templates\sample-report.html</code></li>
+        <li>push 后约 1 分钟，固定 URL 自动显示最新报表</li>
+      </ul>
+    </section>
+
+    <footer>示例报表 · 首次验证发布</footer>
+  </div>
+</body>
+</html>
